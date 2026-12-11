@@ -100,6 +100,14 @@ def validateReferenceInputs() {
     if (params.vep_cache && !file(params.vep_cache).exists()) {
         error("VEP cache directory not found: ${params.vep_cache}")
     }
+    // DNA libraries are matched to their kit's intervals by name, so a kit missing from
+    // --capture_kits would silently stop everything after duplicate marking.
+    def kits = file(params.capture_kits).splitCsv(header: true).collect { row -> row.kit } as Set
+    file(params.samplesheet).splitCsv(header: true).each { row ->
+        if (row.sequencing_type.toLowerCase() != 'rna' && !(row.capture_kit in kits)) {
+            error("Samplesheet capture_kit '${row.capture_kit}' for ${row.sample_name} is not a kit in --capture_kits (${kits.join(', ')})")
+        }
+    }
     if (params.hla_overrides) {
         def pairs = file(params.samplesheet).splitCsv(header: true).collect { row -> row.somatic_name } as Set
         file(params.hla_overrides).splitCsv(header: true, quote: '"').each { row ->
