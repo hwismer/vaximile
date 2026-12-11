@@ -25,6 +25,7 @@ workflow {
 
     publish:
     multiqc_reports = VAXIMILE.out.multiqc_reports
+    somalier_relatedness = VAXIMILE.out.somalier_relatedness
     markdup_bams = VAXIMILE.out.markdup_bams
     preproc_bams = VAXIMILE.out.preproc_bams
     star_bam = VAXIMILE.out.star_bam
@@ -55,6 +56,9 @@ def publish_scope(meta) {
 output {
     multiqc_reports {
         path { patient, report -> "${params.outdir}/${patient}/" }
+    }
+    somalier_relatedness {
+        path { patient, table -> "${params.outdir}/${patient}/somalier/" }
     }
     somatic_vcf {
         path { meta, vcf, vcf_index -> "${params.outdir}/${meta.patient}/${publish_scope(meta)}/somatic" }

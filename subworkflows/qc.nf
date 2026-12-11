@@ -157,4 +157,7 @@ workflow QC {
 
     emit:
         multiqc = multiqc
+        // somalier's own tables, published next to the report: pairs.tsv holds the relatedness
+        // of every library pair, which MultiQC does not show.
+        somalier_relatedness = somalier.pairs.mix(somalier.samples, somalier.groups)
 }

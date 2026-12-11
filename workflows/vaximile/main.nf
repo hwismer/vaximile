@@ -494,11 +494,13 @@ workflow VAXIMILE {
         qc_reports
     )
     multiqc = qc.multiqc
-    
+    somalier_relatedness = qc.somalier_relatedness
+
     //**************************************************************************************************************************************
 
     emit:
     multiqc_reports = multiqc
+    somalier_relatedness = somalier_relatedness  // somalier's pairs, samples and groups tables
     markdup_bams = markdup_bams               // duplicates marked, pre-recalibration
     preproc_bams = preproc_bams               // after BQSR
     star_bam = star_bam                       // RNA, coordinate-sorted and indexed

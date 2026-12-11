@@ -209,6 +209,7 @@ Each patient's results go in `<outdir>/<patient>/`.
     ├── pvac_aggregated/pvacseq/
     │   ├── <patient>_pvacseq_mhc_i_reports.tsv   class I reports for all of the patient's pairs
     │   └── <patient>_pvacseq_mhc_ii_reports.tsv  the same for class II
+    ├── somalier/                      relatedness tables for the patient's libraries
     ├── somatic_samples/
     │   └── <somatic_name>/
     │       ├── somatic/               somatic VCF and table
@@ -231,6 +232,10 @@ Each patient's results go in `<outdir>/<patient>/`.
   relatedness, somatic and germline variant QC, HLA alleles and LOH, copy number and pVACseq
   results. Check the somalier tables first: each pair's tumor and normal should be related.
   The report ends with the launch command and every parameter used.
+- **`somalier/`** holds somalier's own tables. `.pairs.tsv` gives the relatedness of every pair of
+  the patient's libraries, which the report does not show; `.samples.tsv` gives per-sample stats,
+  including the inferred sex and heterozygosity; `.groups.tsv` lists libraries somalier judged to
+  be the same person. Read these when a sample swap or a mixture is suspected.
 - **`alignment/`** has `_markdup.bam`, `_bqsr.bam` and, for RNA, `_STAR_sorted.bam`. Mutect2 and
   HaplotypeCaller use the recalibrated BAMs; Strelka, DeepSomatic and DeepVariant the
   duplicate-marked ones.
