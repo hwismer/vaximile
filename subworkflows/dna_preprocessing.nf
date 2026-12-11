@@ -229,7 +229,7 @@ workflow BAM_MARKDUPLICATES {
             tuple(meta.findAll { k, _v -> k != 'id' }, bam)
         }
 
-        indexed = INDEX_BAM(markdup_bam).bam
+        indexed = markdup_bam.join(INDEX_BAM(markdup_bam).bai)
 
         markdup_metrics = sormadup.metrics.map { meta, metrics ->
             tuple(meta.findAll { k, _v -> k != 'id' }, metrics)

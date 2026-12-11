@@ -1,6 +1,7 @@
 process INDEX_BAM {
 
-    // Index a sorted BAM as .bai
+    // Index a sorted BAM as .bai. Only the index is emitted: re-emitting the BAM would copy it
+    // out of node-local scratch.
 
     label 'process_low'
     conda "bioconda::samtools=1.23.1 bioconda::htslib=1.23.1"
@@ -11,7 +12,7 @@ process INDEX_BAM {
         tuple val(meta), path(bam)
 
     output:
-        tuple val(meta), path(bam), path("${bam}.bai"), emit: bam
+        tuple val(meta), path("${bam}.bai"), emit: bai
 
     script:
         """
