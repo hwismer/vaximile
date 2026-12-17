@@ -11,6 +11,9 @@ and predicts neoantigens with pVACseq and pVACfuse. Along the way it calls somat
 germline variants, types HLA, checks for HLA loss, estimates copy number, quantifies
 expression and calls fusions, and collects QC into one MultiQC report per patient.
 
+[**vaximile.pdf**](vaximile.pdf) documents the methods in full: every tool, its parameters and
+the reference files, plus how to read the pVACseq and MultiQC reports.
+
 ## Steps
 
 **DNA preprocessing.** [fastp](https://github.com/OpenGene/fastp) trimming,
@@ -232,10 +235,12 @@ Each patient's results go in `<outdir>/<patient>/`.
   relatedness, somatic and germline variant QC, HLA alleles and LOH, copy number and pVACseq
   results. Check the somalier tables first: each pair's tumor and normal should be related.
   The report ends with the launch command and every parameter used.
-- **`somalier/`** holds somalier's own tables. `.pairs.tsv` gives the relatedness of every pair of
-  the patient's libraries, which the report does not show; `.samples.tsv` gives per-sample stats,
-  including the inferred sex and heterozygosity; `.groups.tsv` lists libraries somalier judged to
-  be the same person. Read these when a sample swap or a mixture is suspected.
+- **`somalier/`** holds somalier's own tables, with the exact numbers behind the report's plots.
+  `.pairs.tsv` gives the relatedness of every pair of the patient's libraries, along with the
+  shared het and hom-alt counts and IBS values it is derived from; `.samples.tsv` gives per-sample
+  stats, including the inferred sex and heterozygosity; `.groups.tsv` lists libraries somalier
+  judged to be the same person, and is the one table the report does not show. Read these when a
+  sample swap or a mixture is suspected.
 - **`alignment/`** has `_markdup.bam`, `_bqsr.bam` and, for RNA, `_STAR_sorted.bam`. Mutect2 and
   HaplotypeCaller use the recalibrated BAMs; Strelka, DeepSomatic and DeepVariant the
   duplicate-marked ones.
